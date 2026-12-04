@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`8406dba`](https://github.com/Ajimaru/OctoPrint-SwapXYZ/commit/8406dbaccf8538f0b8f4adf2ddde5d616fe73c0e)
+> Generated from the Python docstrings and JSDoc comments at commit [`bf38574`](https://github.com/Ajimaru/OctoPrint-SwapXYZ/commit/bf38574c0d0ff3fae21d253f6909c14535d63b74)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_swapxyz`](#octoprint_swapxyz)
@@ -12,10 +12,10 @@
 
 #### class `SwapXYZPlugin`
 
-Bases: `octoprint.plugin.SettingsPlugin`, `octoprint.plugin.AssetPlugin`, `octoprint.plugin.TemplatePlugin`
+Bases: `octoprint.plugin.StartupPlugin`, `octoprint.plugin.SettingsPlugin`, `octoprint.plugin.AssetPlugin`, `octoprint.plugin.TemplatePlugin`
 
 <details>
-<summary>Methods (8)</summary>
+<summary>Methods (9)</summary>
 
 **`on_plugin_enabled()`**
 
@@ -41,13 +41,22 @@ _No docstring._
 
 _No docstring._
 
-**`rewrite_jog(comm_instance, phase, cmd, cmd_type, gcode, subcode=None, tags=None, *args, **kwargs)`**
+**`on_startup(host, port)`**
 
-Replace X with Y or Y with X in gcode initiated by jog commands, and
-reverse the direction of any axis configured for it.
+_No docstring._
 
-**`reverse_axis(cmd, axis)`**
+**`wrap_printer_jog()`**
 
-Flip the sign of the given axis in cmd, if it is configured for reversal.
+Route every jog through transform_jog.
+
+Wrapping the printer's jog instead of rewriting G-code makes swap and reverse work
+for every connection (serial, Moonraker, Bambu, ...) and every client that jogs.
+
+**`transform_jog(axes, relative=True)`**
+
+Return the jog's {axis: distance} with X and Y swapped and reversed axes flipped.
+
+Reversing follows the axis that moves after swapping and applies to relative jogs
+only; an absolute target position keeps its sign. Z is never swapped.
 
 </details>
