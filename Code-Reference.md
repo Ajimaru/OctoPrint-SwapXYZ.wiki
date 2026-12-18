@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`55efd7a`](https://github.com/Ajimaru/OctoPrint-SwapXYZ/commit/55efd7aba0a6c205f9b0b1e8e41200079f9903a1)
+> Generated from the Python docstrings and JSDoc comments at commit [`4a40191`](https://github.com/Ajimaru/OctoPrint-SwapXYZ/commit/4a40191dfdffff1bf59b88e6e8afbb686791ef2c)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_swapxyz`](#octoprint_swapxyz)
