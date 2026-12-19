@@ -5,7 +5,7 @@
 The settings are under **OctoPrint Settings → SwapXYZ** and apply to the next jog command
 after you save.
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-SwapXYZ/4a40191dfdffff1bf59b88e6e8afbb686791ef2c/assets/img/settings.png" width="640" alt="SwapXYZ settings">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-SwapXYZ/db61a8ece4d919a0f1e77ca6ac32037f7b6a703d/assets/img/settings.png" width="640" alt="SwapXYZ settings">
 
 ## Settings
 
