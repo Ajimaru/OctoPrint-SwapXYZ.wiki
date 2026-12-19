@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`db61a8e`](https://github.com/Ajimaru/OctoPrint-SwapXYZ/commit/db61a8ece4d919a0f1e77ca6ac32037f7b6a703d)
+> Generated from the Python docstrings and JSDoc comments at commit [`d245727`](https://github.com/Ajimaru/OctoPrint-SwapXYZ/commit/d245727302438674ecfd417276ac05194c40a0e4)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_swapxyz`](#octoprint_swapxyz)
@@ -10,40 +10,44 @@
 
 ### `octoprint_swapxyz`
 
+OctoPrint-SwapXYZ: swap the X and Y axes and reverse any axis for manual jogs.
+
 #### class `SwapXYZPlugin`
 
 Bases: `octoprint.plugin.StartupPlugin`, `octoprint.plugin.SettingsPlugin`, `octoprint.plugin.AssetPlugin`, `octoprint.plugin.TemplatePlugin`
+
+Plugin that swaps X/Y and reverses axes for every jog sent through OctoPrint.
 
 <details>
 <summary>Methods (9)</summary>
 
 **`on_plugin_enabled()`**
 
-_No docstring._
+Called when the plugin is enabled; nothing to do.
 
 **`on_plugin_disabled()`**
 
-_No docstring._
+Called when the plugin is disabled; nothing to do.
 
 **`get_update_information()`**
 
-_No docstring._
+Provide the softwareupdate check configuration for this plugin.
 
 **`get_settings_defaults()`**
 
-_No docstring._
+Return the default settings: swap X/Y on, no axis reversed.
 
 **`get_template_configs()`**
 
-_No docstring._
+Register the settings template with standard bindings.
 
 **`is_template_autoescaped()`**
 
-_No docstring._
+Enable autoescaping for the plugin's templates.
 
 **`on_startup(host, port)`**
 
-_No docstring._
+Wrap the printer's jog method once OctoPrint starts.
 
 **`wrap_printer_jog()`**
 
